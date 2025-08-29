@@ -1,0 +1,52 @@
+# Profiling: uncomment next line and last line in file
+# zmodload zsh/zpro
+
+# Exports
+export TERM="xterm-256color"
+export DEFAULT_USER="dicarlo"
+export UV_THREADPOOL_SIZE=8
+
+# zsh
+
+# zsh completion setup
+autoload -Uz compinit
+compinit
+
+# zsh word style
+autoload -U select-word-style
+select-word-style bash
+
+# zsh history
+SAVEHIST=10000
+HISTSIZE=10000
+HISTFILE=~/.zsh_history
+setopt append_history
+setopt extended_history
+setopt inc_append_history
+setopt hist_find_no_dups
+setopt share_history
+
+# antibody
+source ~/.zsh_plugins.sh
+
+# zsh-history-substring-search
+# bindkey '^[[A' history-substring-search-up
+# bindkey '^[[B' history-substring-search-down
+
+update-zsh() {
+  antibody bundle < ~/.zsh_plugins.txt > ~/.zsh_plugins.sh
+  antibody update
+  source ~/.zshrc
+}
+
+export GOPATH="${HOME}/.go"
+export PATH="$PATH:${GOPATH}/bin"
+
+export PATH="${PATH}:${HOME}/.local/bin"
+
+export GPG_TTY=$(tty)
+
+export VOLTA_HOME="$HOME/.volta"
+export PATH="$VOLTA_HOME/bin:$PATH"
+
+# zprof

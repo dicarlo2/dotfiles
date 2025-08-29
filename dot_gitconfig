@@ -1,0 +1,16 @@
+[user]
+       email = alexdicarlo@gmail.com
+       name = dicarlo2
+       signingkey = 604B44F9C2D382A9
+[http]
+       followRedirects = 1
+[diff]
+       tool = --get
+[merge]
+       tool = --get
+[commit]
+       gpgsign = true
+[push]
+       autoSetupRemote = true
+[fetch]
+       prune = true

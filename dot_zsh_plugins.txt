@@ -1,0 +1,5 @@
+zsh-users/zsh-completions
+zsh-users/zsh-autosuggestions
+
+# last
+zsh-users/zsh-history-substring-search
